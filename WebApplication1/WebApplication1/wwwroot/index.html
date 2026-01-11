@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог автомобилей</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="top-bar">
+        <div class="brand">Автопарк</div>
+        <form id="search-form" class="search-form">
+            <label for="search-id">Найти по ID:</label>
+            <input id="search-id" name="search-id" type="number" min="1" required>
+            <button type="submit">Поиск</button>
+            <button type="button" id="reset-search" class="ghost">Сбросить</button>
+        </form>
+    </header>
+
+    <main class="page">
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Результат поиска</h2>
+                <div id="search-status" role="status" aria-live="polite"></div>
+            </div>
+            <div id="search-result" class="cards-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h1>Все автомобили</h1>
+                <div id="status" role="status" aria-live="polite"></div>
+            </div>
+            <div id="cars-container" class="cards-grid" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <template id="car-card-template">
+        <article class="car-card">
+            <img class="car-image" alt="Изображение автомобиля">
+            <div class="car-body">
+                <header class="car-header">
+                    <div class="car-title">
+                        <h3 class="car-name"></h3>
+                        <p class="car-year"></p>
+                    </div>
+                    <span class="price"></span>
+                </header>
+                <dl class="car-details">
+                    <div><dt>Цвет</dt><dd class="car-color"></dd></div>
+                    <div><dt>Мощность</dt><dd class="car-power"></dd></div>
+                    <div><dt>Дилер</dt><dd class="car-dealer"></dd></div>
+                </dl>
+                <div class="actions">
+                    <button type="button" class="ghost edit-toggle">Редактировать</button>
+                    <button type="button" class="danger delete">Удалить</button>
+                </div>
+                <form class="edit-form" hidden>
+                    <div class="form-grid">
+                        <label>Марка<input name="firm" required></label>
+                        <label>Модель<input name="model" required></label>
+                        <label>Год<input name="year" type="number" min="1900" required></label>
+                        <label>Мощность, л.с.<input name="power" type="number" min="1" required></label>
+                        <label>Цвет<input name="color" required></label>
+                        <label>Цена<input name="price" type="number" min="0" step="0.01" required></label>
+                        <label>ID дилера<input name="dealerId" type="number" min="1"></label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit">Сохранить</button>
+                        <button type="button" class="ghost cancel-edit">Отмена</button>
+                    </div>
+                </form>
+            </div>
+        </article>
+    </template>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
